@@ -1,0 +1,8 @@
+/* This file is deprecated. Active stylesheet is located in public/style.css */
+body::before {
+    content: "Redirecting to full-stack server...";
+    font-family: sans-serif;
+    font-weight: bold;
+    padding: 20px;
+    display: block;
+}

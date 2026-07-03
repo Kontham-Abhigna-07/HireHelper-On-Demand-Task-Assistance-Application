@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HireHelper - On-Demand Task Assistance</title>
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <!-- ======================================================= -->
+    <!--                  TOAST NOTIFICATION AREA                -->
+    <!-- ======================================================= -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- ======================================================= -->
+    <!--                    AUTHENTICATION SHELL                 -->
+    <!-- ======================================================= -->
+    <div id="auth-wrapper" class="auth-container">
+        
+        <!-- LOGIN CARD -->
+        <div id="card-login" class="auth-card">
+            <div class="auth-header">
+                <div class="auth-logo">
+                    <i data-lucide="handshake"></i>
+                </div>
+                <h2>Welcome Back</h2>
+                <p>Sign in to your Hire-a-Helper account</p>
+            </div>
+            
+            <form id="form-login">
+                <div class="form-group">
+                    <label for="login-email">Email address</label>
+                    <div class="input-wrapper">
+                        <input type="email" id="login-email" placeholder="Enter your email" required autocomplete="email">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="login-password" placeholder="Enter your password" required autocomplete="current-password">
+                    </div>
+                </div>
+                
+                <div class="auth-footer-options">
+                    <label class="remember-me">
+                        <input type="checkbox" id="login-remember"> Remember me
+                    </label>
+                    <a href="#" class="forgot-password" id="btn-forgot-pwd">Forgot your password?</a>
+                </div>
+                
+                <button type="submit" class="btn-primary auth-btn">Sign in</button>
+            </form>
+            
+            <div class="auth-switch">
+                Don't have an account? <a href="#register" id="link-to-register">Sign up</a>
+            </div>
+        </div>
+
+        <!-- REGISTER CARD -->
+        <div id="card-register" class="auth-card" style="display: none;">
+            <div class="auth-header">
+                <div class="auth-logo">
+                    <i data-lucide="user-plus"></i>
+                </div>
+                <h2>Create Account</h2>
+                <p>Join Hire-a-Helper community</p>
+            </div>
+            
+            <form id="form-register">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="reg-firstname">First Name</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="reg-firstname" placeholder="First name" required autocomplete="given-name">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-lastname">Last Name</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="reg-lastname" placeholder="Last name" required autocomplete="family-name">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="reg-email">Email address</label>
+                    <div class="input-wrapper">
+                        <input type="email" id="reg-email" placeholder="Enter email" required autocomplete="email">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="reg-phone">Phone Number (Optional)</label>
+                    <div class="input-wrapper">
+                        <input type="tel" id="reg-phone" placeholder="Enter phone number" autocomplete="tel">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="reg-password">Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="reg-password" placeholder="Create a password" required autocomplete="new-password">
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-primary auth-btn">Create Account</button>
+            </form>
+            
+            <div class="auth-switch">
+                Already have an account? <a href="#login" id="link-to-login">Sign in</a>
+            </div>
+        </div>
+
+        <!-- OTP VERIFICATION CARD -->
+        <div id="card-otp" class="auth-card" style="display: none;">
+            <div class="auth-header">
+                <div class="auth-logo">
+                    <i data-lucide="shield-check"></i>
+                </div>
+                <h2>Verify Your Email</h2>
+                <p id="otp-message-text">Enter the 6-digit code sent to your email.</p>
+                <div id="fallback-otp-box" style="display:none; margin-top:12px; padding:14px; background:linear-gradient(135deg,#fef3c7,#fefce8); border:2px dashed #f59e0b; border-radius:10px; text-align:center;">
+                    <p style="font-size:0.75rem; color:#92400e; margin:0 0 6px; font-weight:600;">📌 Demo Mode — OTP shown here (no email configured)</p>
+                    <span id="fallback-otp-code" style="font-size:1.6rem; font-weight:800; color:#b45309; letter-spacing:6px; font-family:'Courier New',monospace;"></span>
+                </div>
+            </div>
+            
+            <form id="form-otp">
+                <div class="form-group" style="text-align: center;">
+                    <label>Verification Code</label>
+                    <div class="otp-container">
+                        <input type="text" class="otp-input" maxlength="1" required pattern="[0-9]">
+                        <input type="text" class="otp-input" maxlength="1" required pattern="[0-9]">
+                        <input type="text" class="otp-input" maxlength="1" required pattern="[0-9]">
+                        <input type="text" class="otp-input" maxlength="1" required pattern="[0-9]">
+                        <input type="text" class="otp-input" maxlength="1" required pattern="[0-9]">
+                        <input type="text" class="otp-input" maxlength="1" required pattern="[0-9]">
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-primary auth-btn">Verify Code</button>
+            </form>
+            
+            <div class="auth-switch">
+                Didn't receive the code? <a href="#" id="btn-resend-otp">Resend</a>
+            </div>
+        </div>
+
+        <!-- FORGOT PASSWORD STEP 1: Enter Email -->
+        <div id="card-forgot" class="auth-card" style="display: none;">
+            <div class="auth-header">
+                <div class="auth-logo" style="background: linear-gradient(135deg,#ef4444,#dc2626);">
+                    <i data-lucide="key-round"></i>
+                </div>
+                <h2>Forgot Password</h2>
+                <p>Enter your registered email to receive a reset code.</p>
+            </div>
+            <form id="form-forgot">
+                <div class="form-group">
+                    <label for="forgot-email">Email address</label>
+                    <div class="input-wrapper">
+                        <input type="email" id="forgot-email" placeholder="Enter your registered email" required autocomplete="email">
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary auth-btn" style="background:linear-gradient(135deg,#ef4444,#dc2626);">Send Reset Code</button>
+            </form>
+            <div class="auth-switch">
+                Remember your password? <a href="#login" id="forgot-back-login">Back to Sign In</a>
+            </div>
+        </div>
+
+        <!-- FORGOT PASSWORD STEP 2: Enter OTP + New Password -->
+        <div id="card-reset" class="auth-card" style="display: none;">
+            <div class="auth-header">
+                <div class="auth-logo" style="background: linear-gradient(135deg,#10b981,#059669);">
+                    <i data-lucide="shield-check"></i>
+                </div>
+                <h2>Reset Password</h2>
+                <p id="reset-message-text">Enter the 6-digit code sent to your email and choose a new password.</p>
+                <div id="fallback-reset-otp-box" style="display:none; margin-top:12px; padding:14px; background:linear-gradient(135deg,#fef3c7,#fefce8); border:2px dashed #f59e0b; border-radius:10px; text-align:center;">
+                    <p style="font-size:0.75rem; color:#92400e; margin:0 0 6px; font-weight:600;">📌 Demo Mode — Reset code shown here</p>
+                    <span id="fallback-reset-otp-code" style="font-size:1.6rem; font-weight:800; color:#b45309; letter-spacing:6px; font-family:'Courier New',monospace;"></span>
+                </div>
+            </div>
+            <form id="form-reset">
+                <div class="form-group" style="text-align: center;">
+                    <label>Reset Code</label>
+                    <div class="otp-container">
+                        <input type="text" class="otp-input reset-otp-input" maxlength="1" required pattern="[0-9]">
+                        <input type="text" class="otp-input reset-otp-input" maxlength="1" required pattern="[0-9]">
+                        <input type="text" class="otp-input reset-otp-input" maxlength="1" required pattern="[0-9]">
+                        <input type="text" class="otp-input reset-otp-input" maxlength="1" required pattern="[0-9]">
+                        <input type="text" class="otp-input reset-otp-input" maxlength="1" required pattern="[0-9]">
+                        <input type="text" class="otp-input reset-otp-input" maxlength="1" required pattern="[0-9]">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="reset-new-password">New Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="reset-new-password" placeholder="Enter new password (min 6 chars)" required autocomplete="new-password" minlength="6">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="reset-confirm-password">Confirm New Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="reset-confirm-password" placeholder="Confirm new password" required autocomplete="new-password">
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary auth-btn" style="background:linear-gradient(135deg,#10b981,#059669);">Reset Password</button>
+            </form>
+            <div class="auth-switch">
+                Didn't get the code? <a href="#" id="btn-resend-reset-otp">Resend</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ======================================================= -->
+    <!--                    DASHBOARD SHELL                      -->
+    <!-- ======================================================= -->
+    <div id="dashboard-wrapper" class="dashboard-container" style="display: none;">
+        
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="dashboard-sidebar">
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-icon">
+                    <i data-lucide="handshake" style="width: 20px; height: 20px;"></i>
+                </div>
+                <span class="sidebar-logo-text">Hire-a-Helper</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#feed" class="nav-link active" data-view="feed">
+                    <i data-lucide="layout-grid" style="width: 18px; height: 18px;"></i>
+                    <span>Feed</span>
+                </a>
+                <a href="#my-tasks" class="nav-link" data-view="my-tasks">
+                    <i data-lucide="briefcase" style="width: 18px; height: 18px;"></i>
+                    <span>My Tasks</span>
+                </a>
+                <a href="#requests" class="nav-link" data-view="requests">
+                    <i data-lucide="user-check" style="width: 18px; height: 18px;"></i>
+                    <span>Requests</span>
+                    <span id="badge-incoming-requests" class="nav-link-badge" style="display: none;">0</span>
+                </a>
+                <a href="#my-requests" class="nav-link" data-view="my-requests">
+                    <i data-lucide="send" style="width: 18px; height: 18px;"></i>
+                    <span>My Requests</span>
+                </a>
+                <a href="#add-task" class="nav-link" data-view="add-task">
+                    <i data-lucide="plus-circle" style="width: 18px; height: 18px;"></i>
+                    <span>Add Task</span>
+                </a>
+                <a href="#settings" class="nav-link" data-view="settings">
+                    <i data-lucide="settings" style="width: 18px; height: 18px;"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-user">
+                <img id="sidebar-user-avatar" class="user-avatar" src="" alt="Profile">
+                <div class="user-info">
+                    <div id="sidebar-user-name" class="user-name">User Name</div>
+                    <div id="sidebar-user-email" class="user-email">email@example.com</div>
+                </div>
+                <button class="btn-logout" id="btn-logout-action" title="Logout">
+                    <i data-lucide="log-out" style="width: 18px; height: 18px;"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN WINDOW -->
+        <main class="main-content">
+            
+            <!-- HEADER -->
+            <header class="main-header">
+                <button class="menu-toggle" id="btn-sidebar-toggle">
+                    <i data-lucide="menu"></i>
+                </button>
+                
+                <div class="search-box">
+                    <i data-lucide="search" style="width: 16px; height: 16px; color: var(--text-muted);"></i>
+                    <input type="text" id="global-search" placeholder="Search tasks...">
+                </div>
+                
+                <div class="header-actions">
+                    <!-- Notifications Trigger -->
+                    <div class="notif-btn-wrapper">
+                        <button class="notif-bell-btn" id="btn-notif-trigger">
+                            <i data-lucide="bell" style="width: 18px; height: 18px;"></i>
+                            <span id="unread-notif-dot" class="notif-badge" style="display: none;"></span>
+                        </button>
+                        
+                        <!-- Notifications Popover -->
+                        <div class="notif-dropdown" id="dropdown-notifications">
+                            <div class="notif-dropdown-header">
+                                <span>Notifications</span>
+                                <button id="btn-clear-notif" style="font-size: 0.8rem; color: var(--primary); font-weight: 600;">Mark all as read</button>
+                            </div>
+                            <div id="list-notifications" class="notif-list">
+                                <!-- Loaded dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- VIEWPORT CONTENT CONTAINER -->
+            <div class="content-body" id="viewport-container">
+
+                <!-- ============================================== -->
+                <!--                  FEED PAGE VIEW                -->
+                <!-- ============================================== -->
+                <div id="view-feed" class="view-panel">
+                    <div class="page-header">
+                        <div class="page-title">
+                            <h1>Feed</h1>
+                            <p>Find tasks that need help</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feed-filter-bar">
+                        <button class="filter-chip active" data-category="all">All Category</button>
+                        <button class="filter-chip" data-category="moving">Moving</button>
+                        <button class="filter-chip" data-category="gardening">Gardening</button>
+                        <button class="filter-chip" data-category="painting">Painting</button>
+                        <button class="filter-chip" data-category="tech">Tech Support</button>
+                        <button class="filter-chip" data-category="car-care">Car Care</button>
+                    </div>
+
+                    <div id="feed-tasks-grid" class="tasks-grid">
+                        <!-- Card structures injected dynamically -->
+                    </div>
+                </div>
+
+                <!-- ============================================== -->
+                <!--                MY TASKS PAGE VIEW              -->
+                <!-- ============================================== -->
+                <div id="view-my-tasks" class="view-panel" style="display: none;">
+                    <div class="page-header">
+                        <div class="page-title">
+                            <h1>My Tasks</h1>
+                            <p>Manage your posted tasks</p>
+                        </div>
+                        <a href="#add-task" class="btn-primary">
+                            <i data-lucide="plus" style="width: 16px; height: 16px;"></i> Add New Task
+                        </a>
+                    </div>
+
+                    <div id="my-tasks-grid" class="tasks-grid">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- ============================================== -->
+                <!--                REQUESTS PAGE VIEW              -->
+                <!-- ============================================== -->
+                <div id="view-requests" class="view-panel" style="display: none;">
+                    <div class="page-header">
+                        <div class="page-title">
+                            <h1>Requests</h1>
+                            <p>People who want to help with your tasks</p>
+                        </div>
+                    </div>
+                    
+                    <div class="request-card-list" id="incoming-requests-list">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- ============================================== -->
+                <!--              MY REQUESTS PAGE VIEW             -->
+                <!-- ============================================== -->
+                <div id="view-my-requests" class="view-panel" style="display: none;">
+                    <div class="page-header">
+                        <div class="page-title">
+                            <h1>My Requests</h1>
+                            <p>Track the help requests you've sent</p>
+                        </div>
+                    </div>
+                    
+                    <div class="request-card-list" id="sent-requests-list">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- ============================================== -->
+                <!--               ADD TASK PAGE VIEW               -->
+                <!-- ============================================== -->
+                <div id="view-add-task" class="view-panel" style="display: none;">
+                    <div class="page-header">
+                        <div class="page-title">
+                            <h1>Add New Task</h1>
+                            <p>Create a task and find someone to help you</p>
+                        </div>
+                    </div>
+
+                    <div class="form-card">
+                        <form id="form-create-task">
+                            <div class="form-group">
+                                <label for="task-title">Task Title</label>
+                                <div class="input-wrapper">
+                                    <input type="text" id="task-title" placeholder="e.g., Help moving furniture" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="task-desc">Description</label>
+                                <div class="input-wrapper">
+                                    <textarea id="task-desc" rows="4" placeholder="Describe what help you need, any requirements, and what you'll provide..." required></textarea>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="task-loc">Location</label>
+                                <div class="input-wrapper">
+                                    <input type="text" id="task-loc" placeholder="e.g., Downtown Seattle, WA or specific address" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="task-start-date">Start Date</label>
+                                    <div class="input-wrapper">
+                                        <input type="date" id="task-start-date" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="task-start-time">Start Time</label>
+                                    <div class="input-wrapper">
+                                        <input type="time" id="task-start-time" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="task-end-date">End Date (Optional)</label>
+                                    <div class="input-wrapper">
+                                        <input type="date" id="task-end-date">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="task-end-time">End Time (Optional)</label>
+                                    <div class="input-wrapper">
+                                        <input type="time" id="task-end-time">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="task-category">Category</label>
+                                <div class="input-wrapper">
+                                    <select id="task-category" required>
+                                        <option value="" disabled selected>Select a category</option>
+                                        <option value="moving">Moving</option>
+                                        <option value="gardening">Gardening</option>
+                                        <option value="painting">Painting</option>
+                                        <option value="tech">Tech Support</option>
+                                        <option value="car-care">Car Care</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Task Image (Optional)</label>
+                                <div class="task-image-uploader">
+                                    <img id="task-img-preview" class="uploader-preview" src="" alt="Preview">
+                                    <div class="uploader-content" id="uploader-prompt-content">
+                                        <i data-lucide="cloud-upload" style="width: 32px; height: 32px;"></i>
+                                        <span>Upload a file or drag and drop</span>
+                                        <span style="font-size: 0.75rem; color: var(--text-light);">PNG, JPG, GIF up to 10MB</span>
+                                    </div>
+                                    <input type="file" id="task-pic-input" accept="image/*">
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn-secondary" id="btn-add-task-cancel">Cancel</button>
+                                <button type="submit" class="btn-primary">Post Task</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- ============================================== -->
+                <!--                SETTINGS PAGE VIEW              -->
+                <!-- ============================================== -->
+                <div id="view-settings" class="view-panel" style="display: none;">
+                    <div class="page-header">
+                        <div class="page-title">
+                            <h1>Settings</h1>
+                            <p>Manage your profile and account preferences</p>
+                        </div>
+                    </div>
+
+                    <div class="settings-grid">
+                        <!-- Profile Card -->
+                        <div class="settings-card">
+                            <h2 class="settings-section-title">Profile Picture</h2>
+                            <div class="profile-picture-selector">
+                                <img id="settings-pfp-preview" class="profile-picture-preview" src="" alt="Profile">
+                                <div class="pfp-actions">
+                                    <div class="pfp-upload-btn">
+                                        Change Photo
+                                        <input type="file" id="settings-pfp-input" accept="image/*">
+                                    </div>
+                                    <button class="pfp-remove-btn" id="btn-remove-pfp">Remove</button>
+                                    <span style="font-size: 0.75rem; color: var(--text-light);">JPG, PNG up to 5MB</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Personal Information -->
+                        <div class="settings-card">
+                            <h2 class="settings-section-title">Personal Information</h2>
+                            <form id="form-settings-info">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="settings-firstname">First Name</label>
+                                        <div class="input-wrapper">
+                                            <input type="text" id="settings-firstname" placeholder="First Name" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="settings-lastname">Last Name</label>
+                                        <div class="input-wrapper">
+                                            <input type="text" id="settings-lastname" placeholder="Last Name" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="settings-email">Email Address</label>
+                                    <div class="input-wrapper">
+                                        <input type="email" id="settings-email" placeholder="Email Address" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="settings-phone">Phone Number</label>
+                                    <div class="input-wrapper">
+                                        <input type="tel" id="settings-phone" placeholder="Phone Number">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="settings-bio">Bio (Optional)</label>
+                                    <div class="input-wrapper">
+                                        <textarea id="settings-bio" rows="4" placeholder="Brief details about yourself..."></textarea>
+                                    </div>
+                                </div>
+                                
+                                <button type="submit" class="btn-primary">Save Changes</button>
+                            </form>
+                        </div>
+
+                        <!-- Account Security -->
+                        <div class="settings-card">
+                            <h2 class="settings-section-title">Account Security</h2>
+                            <form id="form-settings-pwd">
+                                <div class="form-group">
+                                    <label for="pwd-current">Current Password</label>
+                                    <div class="input-wrapper">
+                                        <input type="password" id="pwd-current" placeholder="Enter current password" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="pwd-new">New Password</label>
+                                    <div class="input-wrapper">
+                                        <input type="password" id="pwd-new" placeholder="Enter new password" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="pwd-confirm">Confirm New Password</label>
+                                    <div class="input-wrapper">
+                                        <input type="password" id="pwd-confirm" placeholder="Confirm new password" required>
+                                    </div>
+                                </div>
+                                
+                                <button type="submit" class="btn-primary">Change Password</button>
+                            </form>
+                        </div>
+
+                        <!-- Account Actions -->
+                        <div class="settings-card" style="border-color: rgba(239, 68, 68, 0.2); background-color: #fffafb; grid-column: 1 / -1;">
+                            <h2 class="settings-section-title" style="color: var(--danger); border-bottom-color: rgba(239, 68, 68, 0.1); margin-bottom: 1.25rem;">Account Actions</h2>
+                            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                                <button type="button" class="btn-danger" id="btn-settings-logout" style="background-color: var(--danger); color: white; border: none; box-shadow: 0 4px 10px rgba(239, 68, 68, 0.2);">
+                                    <i data-lucide="log-out" style="width: 16px; height: 16px;"></i> Log Out
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- ======================================================= -->
+    <!--                  REQUEST HELP MODAL                     -->
+    <!-- ======================================================= -->
+    <div id="help-request-modal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Request to Help</h3>
+                <button class="modal-close-btn" id="btn-close-modal-request">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <form id="form-submit-help-request">
+                <div class="modal-body">
+                    <input type="hidden" id="modal-task-id">
+                    <div style="margin-bottom: 1rem;">
+                        <h4 style="font-size: 0.95rem; font-weight: 600; margin-bottom: 0.25rem;" id="modal-task-title">Task Title</h4>
+                        <p style="font-size: 0.82rem; color: var(--text-muted); display: flex; align-items: center; gap: 0.25rem;">
+                            <i data-lucide="map-pin" style="width: 12px; height: 12px;"></i> <span id="modal-task-location">Location</span>
+                        </p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="modal-request-message">Introduce yourself & say how you can help</label>
+                        <div class="input-wrapper">
+                            <textarea id="modal-request-message" rows="4" placeholder="Hello! I would love to help you with this task. I have experience..." required></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" id="btn-cancel-modal-request">Cancel</button>
+                    <button type="submit" class="btn-primary" style="background-color: var(--success); box-shadow: 0 4px 10px rgba(16, 185, 129, 0.2);">Send Request</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
